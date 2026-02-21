@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - Mentor Guide (10-Dars: Vorislik)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .glass-header { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(51, 65, 85, 0.5); }
+        .timeline-line { position: absolute; left: 28px; top: 30px; bottom: 30px; width: 2px; background: #334155; z-index: 0; }
+
+        .task-card { transition: all 0.3s ease; border: 1px solid #334155; background-color: #1E293B; cursor: pointer; position: relative; overflow: hidden; }
+        .task-card:hover { transform: translateY(-2px); border-color: #00D1D1; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .task-done { opacity: 0.6; border-color: #00D1D1 !important; background-color: #0F172A !important; }
+        .task-done h4 { color: #00D1D1 !important; text-decoration: line-through; }
+
+        .badge-time { background: rgba(0, 209, 209, 0.1); color: #00D1D1; border: 1px solid rgba(0, 209, 209, 0.2); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
+
+        .action-box { border-left: 4px solid #fbbf24; background: rgba(251, 191, 36, 0.05); padding: 12px; margin-top: 10px; border-radius: 0 8px 8px 0; }
+
+        /* Cheat Code / Magic Box */
+        .magic-box { background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(236, 72, 153, 0.3); border-left: 4px solid #ec4899; padding: 16px; margin-top: 15px; border-radius: 0 12px 12px 0; }
+        .magic-title { color: #f472b6; font-weight: 800; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;}
+
+        /* Accordion Styles */
+        details > summary { list-style: none; cursor: pointer; outline: none; font-size: 0.8rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; margin-top: 12px; display: flex; align-items: center; gap: 8px; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px; border: 1px solid transparent; transition: 0.2s;}
+        details > summary::-webkit-details-marker { display: none; }
+        details > summary:hover { color: #00D1D1; border-color: rgba(0, 209, 209, 0.2); background: rgba(0, 209, 209, 0.05); }
+        details[open] > summary { color: #00D1D1; margin-bottom: 10px; border-color: rgba(0, 209, 209, 0.2); background: rgba(0, 209, 209, 0.05); }
+
+        .mentor-note { background: #0f172a; padding: 15px; border-radius: 8px; border: 1px dashed #334155; margin-top: 5px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; }
+        .code-inline { font-family: 'Fira Code', monospace; background: #334155; padding: 2px 6px; border-radius: 4px; color: #60a5fa; font-size: 0.8em; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="glass-header fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#00D1D1] shadow-lg">
+                <i class="fas fa-chalkboard-teacher text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg text-white leading-none">Mentor<span class="text-[#00D1D1]">Guide</span></h1>
+                <p class="text-[10px] text-gray-400 mt-1 uppercase tracking-widest font-bold">Dars 10: Vorislik va @property</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="hidden md:flex flex-col leading-none text-right">
+                <span class="text-xl font-extrabold text-white tracking-tight">PDP</span>
+                <span class="text-sm font-bold text-[#00D1D1] tracking-tight">Junior</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-24 pb-12 px-4 md:px-8 max-w-4xl mx-auto w-full">
+
+        <!-- Strategy Box -->
+        <div class="bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-cyan-500/30 rounded-2xl p-6 mb-10 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl"></div>
+            <h2 class="text-cyan-400 font-black text-sm uppercase tracking-[0.2em] mb-3"><i class="fas fa-bullseye mr-2"></i> Dars Maqsadi & Strategiya</h2>
+            <p class="text-gray-300 text-xs md:text-sm leading-relaxed mb-4">
+                Ushbu darsda o'quvchilar OOP ning eng kuchli jihatlaridan biri — **Vorislik (Inheritance)** ni o'rganishadi. Maqsad: Bolalarga takroriy kod yozmaslikni (DRY tamoyili) va <b>@property</b> yordamida qavslarsiz chiroyli metodlarni chaqirishni urgatish.
+            </p>
+            <div class="flex gap-2 text-xs font-bold font-mono">
+                <span class="bg-slate-800 text-slate-300 px-3 py-1 rounded-md border border-slate-700"><i class="far fa-clock text-blue-400 mr-1"></i> Format: 10 + 35 + 5 + 30 + 10 (90 daqiqa)</span>
+                <span class="bg-slate-800 text-slate-300 px-3 py-1 rounded-md border border-slate-700"><i class="fas fa-laptop-code text-green-400 mr-1"></i> Nazariya ⇆ PyCharm</span>
+            </div>
+        </div>
+
+        <div class="relative space-y-8">
+            <div class="timeline-line"></div>
+
+            <!-- 1. Homework -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-yellow-500 rounded-full flex items-center justify-center z-10 font-black text-yellow-500 text-lg shadow-[0_0_10px_rgba(234,179,8,0.3)]">1</div>
+                <div class="task-card rounded-2xl p-5 border-yellow-500/20" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-bold text-white text-md">Uyga vazifani tekshirish</h4>
+                        <span class="badge-time border-yellow-500/30 text-yellow-400 bg-yellow-500/10">10 daqiqa</span>
+                    </div>
+                    <div class="text-sm text-gray-400 space-y-2 mt-3">
+                        <p><i class="fas fa-tasks text-yellow-500 mr-2"></i> O'quvchilarning oldingi darsdagi (User, Book, Animal classlari) vazifalarini tekshiring.</p>
+                        <div class="action-box border-yellow-500">
+                            <span class="text-yellow-400 font-bold text-xs uppercase"><i class="fas fa-search mr-1"></i> Nimaga e'tibor berish kerak:</span><br>
+                            <span class="italic text-xs">O'quvchilar `__init__` ichida `self` so'zidan to'g'ri foydalanishganmi? Metod chaqirilganda oxiriga `()` qavs qo'yishganmi? Shularni so'rab chiqing.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Topic Part 1 (Vorislik) -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-blue-500 rounded-full flex items-center justify-center z-10 font-black text-blue-500 text-lg shadow-[0_0_10px_rgba(59,130,246,0.3)]">2</div>
+                <div class="task-card rounded-2xl p-5 border-blue-500/30" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white text-md">Mavzu 1-qism: Vorislik (Inheritance)</h4>
+                        <span class="badge-time border-blue-500/30 text-blue-400 bg-blue-500/10">35 daqiqa</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-xs text-gray-400">
+                            Bolalarga dastlab OOP ning 4 ta ustuni haqida aytib bering (Encapsulation, Abstraction, Polymorphism, Inheritance). Keyin Vorislikni hayotiy misol bilan bog'lang.
+                        </p>
+
+                        <!-- LIFEHACK 1: Vorislik -->
+                        <div class="magic-box">
+                            <h5 class="magic-title"><i class="fas fa-dna"></i> 1-SIR: Vorislik nima o'zi?</h5>
+                            <p class="text-sm text-pink-100 mb-2"><b>"Boy Ota" analogiyasi:</b></p>
+                            <ul class="text-xs text-pink-200/80 space-y-2 list-disc list-inside">
+                                <li><i>"Bolalar, bitta boy inson (Ota class) bor deylik. Uning mashinasi va uyi bor. Uning farzandi (Son class) katta bo'lganda noldan o'ziga uy qurmaydi, tayyor otasining mashinasi va uyidan (voris bo'lib) foydalanadi!"</i></li>
+                                <li><i>"Dasturlashda ham dangasa bo'lishimiz kerak. Agar `Father` degan classimizda `last_name` va `address` allaqachon yozilgan bo'lsa, `Son` classida ularni yana qaytadan yozib o'tirmaymiz. Shunchaki o'zlashtirib (voris qilib) olamiz!"</i></li>
+                            </ul>
+                        </div>
+
+                        <!-- LIFEHACK 2: super() -->
+                        <div class="magic-box !border-cyan-500 !bg-cyan-500/10 mt-3">
+                            <h5 class="magic-title !text-cyan-400"><i class="fas fa-phone-alt"></i> 2-SIR: super() nima qiladi?</h5>
+                            <p class="text-sm text-cyan-100 mb-2"><b>"Otaga qo'ng'iroq qilish":</b></p>
+                            <ul class="text-xs text-cyan-200/80 space-y-2 list-disc list-inside">
+                                <li><i>"Farzand yangi tug'ilganda (init bo'lganda), o'ziga o'zi familiya qo'yolmaydi. U qachon o'ziga tegishli narsalarni oladi? Qachonki Otasi unga bersa!"</i></li>
+                                <li><i>"Kodimizdagi <span class="code-inline">super().__init__(last_name)</span> bu otasiga qarab: 'Dada, familiya va manzilni o'rnatib bering' deb aytishidir."</i></li>
+                            </ul>
+                        </div>
+
+                        <!-- PyCharm Action 1 -->
+                        <details>
+                            <summary><i class="fas fa-laptop-code"></i> PyCharm'dagi harakatlar (Amaliyot)</summary>
+                            <div class="mentor-note border-l-4 border-l-blue-500">
+                                <span class="text-blue-400 font-bold text-xs uppercase mb-2 block">Kodda ko'rsatish kerak:</span>
+                                Slayddagi kabi <code>Father</code> va <code>Son</code> classini yarating. <br><br>
+                                <b>Muhim qoida:</b> <code>Son</code> yaratayotganda qavs ichiga otasining nomini yozishini <span class="code-inline">class Son(Father):</span> ko'rsating.<br>
+                                <span class="code-inline">son = Son(last_name="Aliyev", ...)</span> qilib obyekt yarating va <span class="code-inline">print(son.last_name)</span> orqali qanday qilib ota ma'lumoti farzandga o'tganini terminalda ko'rsating.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Break -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-dashed border-green-500 rounded-full flex items-center justify-center z-10 font-black text-green-500 text-lg">3</div>
+                <div class="task-card rounded-2xl p-4 border-dashed border-green-500/30 bg-green-500/5" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-coffee text-green-400 text-xl"></i>
+                            <h4 class="font-bold text-green-400 text-md">Qisqa Tanaffus</h4>
+                        </div>
+                        <span class="badge-time bg-green-500/20 text-green-400 border-green-500/30">5 daqiqa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Topic Part 2 (Overriding & @property) -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-red-500 rounded-full flex items-center justify-center z-10 font-black text-red-500 text-lg shadow-[0_0_10px_rgba(239,68,68,0.3)]">4</div>
+                <div class="task-card rounded-2xl p-5 border-red-500/30" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white text-md">Mavzu 2-qism: Overriding va @property</h4>
+                        <span class="badge-time border-red-500/30 text-red-400 bg-red-500/10">30 daqiqa</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-xs text-gray-400">
+                            <b>Polymorphism (Overriding):</b> Animal classidagi metodni ustidan Dog va Cat da qanday bosib yozish (Overriding)ni ko'rsating.
+                        </p>
+
+                         <!-- LIFEHACK 3: @property -->
+                         <div class="magic-box !border-yellow-400 !bg-yellow-400/10">
+                            <h5 class="magic-title !text-yellow-400"><i class="fas fa-at"></i> 3-SIR: @property qanday ishlaydi?</h5>
+                            <p class="text-sm text-yellow-100 mb-2"><b>"Chiroyli Ko'rinish" effekti:</b></p>
+                            <ul class="text-xs text-yellow-200/80 space-y-2 list-disc list-inside">
+                                <li><i>"Bolalar, metodlar aslida fe'l (harakat) bo'lgani uchun ularga <b>()</b> qavs qo'yilardi. Masalan: <span class="code-inline">it.hurish()</span>"</i></li>
+                                <li><i>"Lekin ba'zan metodimiz ichida shunchaki qandaydir ma'lumotni birlashtirib qaytarayotgan bo'lamiz (harakat yo'q). Shu paytda har doim oxirida qavs yozish g'alati."</i></li>
+                                <li><i>"Agar metodning tepasiga <span class="code-inline">@property</span> yozib qo'ysak, o'sha metod <b>o'zgaruvchidek maska taqib oladi</b>. Va biz uni <span class="code-inline">print(person.get_data)</span> qilib qavssiz, chiroyli qilib chaqira olamiz!"</i></li>
+                            </ul>
+                        </div>
+
+                        <!-- PyCharm Action 2 -->
+                        <details>
+                            <summary><i class="fas fa-laptop-code"></i> PyCharm'dagi harakatlar va Xatolar</summary>
+                            <div class="mentor-note border-l-4 border-l-red-500">
+                                <span class="text-red-400 font-bold text-xs uppercase mb-2 block">Aynan nima qilinadi?</span>
+                                `Animal`, `Dog`, `Cat` misolini PyCharmda tez yozib ko'rsating. `Animal` da `speak()` bo'sh (`pass`) qolishi, lekin Dog da `Woof` bo'lib ustidan yozilishini ko'rsating. <br><br>
+                                Keyin `@property` ga o'tib, oddiy metodni qavssiz chaqirganda nima bo'lishini (xotira adresi chiqishini) ko'rsating va `@property` qo'ygach mo'jizaviy tarzda to'g'ri ishlashini namoyish qiling.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Kahoot -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-purple-500 rounded-full flex items-center justify-center z-10 font-black text-purple-500 text-lg shadow-[0_0_10px_rgba(168,85,247,0.3)]">5</div>
+                <div class="task-card rounded-2xl p-5 border-purple-500/30" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-bold text-white text-md">Kahoot!</h4>
+                        <span class="badge-time border-purple-500/30 text-purple-400 bg-purple-500/10">10 daqiqa</span>
+                    </div>
+                    <div class="text-sm text-gray-400 mt-2">
+                        Bugungi Vorislik va @property mavzulariga oid qiziqarli Kahoot testini o'tkazing. Xato qilingan savollarni ustida qisqacha to'xtalib o'ting.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Homework Explanation -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-gray-600 rounded-full flex items-center justify-center z-10 font-black text-gray-400 text-lg transition-all hover:border-cyan-500">6</div>
+                <div class="task-card rounded-2xl p-5" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white text-md">Uyga vazifani tushuntirish</h4>
+                        <span class="badge-time">Final</span>
+                    </div>
+
+                    <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+                         <h6 class="text-[11px] text-gray-300 font-bold mb-3 uppercase tracking-wider">Bolalarga tushuntirib bering:</h6>
+                        <ul class="text-sm text-gray-300 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-home text-blue-500 mt-1 mr-3"></i>
+                                <div><b>Asosiy vazifa:</b> <span class="code-inline">Person</span> classidan <span class="code-inline">Teacher</span> va <span class="code-inline">Student</span> classlariga voris olish. Va ulardagi `get_data` metodlariga albatta `@property` dekaratorini qo'yish.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-500 mt-1 mr-3"></i>
+                                <div><b>PRO vazifa (Elektronika do'koni):</b> <span class="code-inline">Device</span> classidan <span class="code-inline">Phone</span> va <span class="code-inline">Laptop</span> voris olishi kerak. Asosiy e'tiborni Ota classdagi metodni Farzand classda Overriding (ustidan yozish) orqali boyitishga qaratishlari kerak.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // Oddiy va samarali JS
+        function toggleTask(element) {
+            element.classList.toggle('task-done');
+        }
+    </script>
+</body>
+</html>
